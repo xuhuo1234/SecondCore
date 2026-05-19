@@ -1,0 +1,101 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SecondCore.Controls">
+
+    <ControlTemplate x:Key="ExpandButton" TargetType="{x:Type local:ExpandButton}">
+        <Viewbox Stretch="Fill">
+            <Grid>
+                <Path Name="Outer" Stroke="#FF707070" StrokeThickness="0.5" Fill="#FFDDDDDD">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathGeometry.Figures>
+                                <PathFigureCollection>
+                                    <PathFigure IsClosed="True" StartPoint="0,0">
+                                        <PathFigure.Segments>
+                                            <PathSegmentCollection>
+
+                                                <LineSegment Point="0,100" />
+                                                <!--<LineSegment Point="20,80" />-->
+                                                <BezierSegment Point1="0,100" Point2="10,95" 
+                        	Point3="20,80"/>
+                                                <LineSegment Point="20,20" />
+
+                                                <BezierSegment Point1="20,20" Point2="10,5" 
+                        	Point3="0,0"/>
+                                            </PathSegmentCollection>
+                                        </PathFigure.Segments>
+                                    </PathFigure>
+                                </PathFigureCollection>
+                            </PathGeometry.Figures>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+                <Path Name="Inner" Stroke="#FF707070" StrokeThickness="1">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathGeometry.Figures>
+                                <PathFigureCollection>
+                                    <PathFigure IsClosed="False" StartPoint="5,30">
+                                        <PathFigure.Segments>
+                                            <PathSegmentCollection>
+                                                <LineSegment Point="15,50" />
+                                                <LineSegment Point="5,70" />
+                                            </PathSegmentCollection>
+                                        </PathFigure.Segments>
+                                    </PathFigure>
+                                    <PathFigure IsClosed="False" StartPoint="5,35">
+                                        <PathFigure.Segments>
+                                            <PathSegmentCollection>
+                                                <LineSegment Point="12.5,50" />
+                                                <LineSegment Point="5,65" />
+                                            </PathSegmentCollection>
+                                        </PathFigure.Segments>
+                                    </PathFigure>
+                                </PathFigureCollection>
+                            </PathGeometry.Figures>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+            </Grid>
+        </Viewbox>
+
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="true">
+                <Setter Property="Fill" TargetName="Outer" Value="#FFBEE6FD"/>
+                <Setter Property="Stroke" TargetName="Outer" Value="#FF3C7FB1"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="true">
+                <Setter Property="Fill" TargetName="Outer" Value="#FFC4E5F6"/>
+                <Setter Property="Stroke" TargetName="Outer" Value="#FF2C628B"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="false">
+                <Setter Property="Fill" TargetName="Outer" Value="#FFF4F4F4"/>
+                <Setter Property="Stroke" TargetName="Outer" Value="#FFADB2B5"/>
+                <Setter Property="Stroke" TargetName="Inner" Value="#FF838383"/>
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True">
+                <Setter Property="RenderTransform" TargetName="Outer">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="-1" CenterX="10"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="RenderTransform" TargetName="Inner">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="-1" CenterX="10"/>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style TargetType="{x:Type local:ExpandButton}">
+        <Setter Property="BorderThickness" Value="1"></Setter>
+        <Setter Property="BorderBrush" Value="Gray"></Setter>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"></Setter>
+        <Setter Property="Focusable" Value="False"></Setter>
+        <Setter Property="Height" Value="100"></Setter>
+        <Setter Property="Width" Value="15"></Setter>
+        <Setter Property="ExpandDirection" Value="Right"></Setter>
+        <Setter Property="Template" Value="{StaticResource ExpandButton}"></Setter>
+    </Style>
+</ResourceDictionary>

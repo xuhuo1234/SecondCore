@@ -1,0 +1,20 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SecondCore.Controls">
+
+    <ControlTemplate x:Key="DetailTip" TargetType="{x:Type local:DetailTipControl}">
+        <Border  Background="{TemplateBinding Background}" >
+            <Border.ToolTip>
+                <TextBlock Margin="0,5,0,0" Padding="5" FontSize="15" Foreground="{TemplateBinding Foreground}" TextWrapping="Wrap" 
+                           Text="{TemplateBinding Tip}">
+                </TextBlock>
+            </Border.ToolTip>
+        </Border>
+    </ControlTemplate>
+
+    <Style TargetType="{x:Type local:DetailTipControl}">
+        <Setter Property="BorderThickness" Value="0"></Setter>
+        <Setter Property="Foreground" Value="DeepSkyBlue"></Setter>
+        <Setter Property="Template" Value="{StaticResource DetailTip}"></Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,15 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries >
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/ErrorTemplate.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/TreeList.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/TreeGrid.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/WaterTextBox.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/SearchComboBox.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/DetailTipControl.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/NavigationPager.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/ExpandButton.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Controls/PropertyMultiComboboxStyle.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

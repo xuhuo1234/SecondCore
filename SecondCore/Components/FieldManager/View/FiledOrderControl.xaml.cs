@@ -1,0 +1,46 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using SecondCore.Utils;
+
+namespace SecondCore.Components
+{
+    /// <summary>
+    /// FiledOrderControl.xaml 的交互逻辑
+    /// </summary>
+    public partial class FiledOrderControl : FieldBaseControl
+    {
+        public FiledOrderControl()
+        {
+            InitializeComponent();
+        }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ComboBox combox = sender as ComboBox;
+            if (combox == null) return;
+            var listBoxItem =VisualUtils.FindVisualParent<ListBoxItem>(combox);
+            if (listBoxItem == null)
+                return;
+            FiledValueChanged?.FieldChanged(listBoxItem);
+        }
+        private void ListBoxItem_Loaded(object sender, RoutedEventArgs e)
+        {
+            ListBoxItem listBoxItem = sender as ListBoxItem;
+            if (listBoxItem == null)
+                return;
+            FiledValueChanged?.FieldChanged(listBoxItem);
+        }
+    }
+}

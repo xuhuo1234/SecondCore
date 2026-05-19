@@ -1,0 +1,115 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SecondCore.Controls">
+    <Style  TargetType="{x:Type controls:NavigationPager}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:NavigationPager}">
+                    <ControlTemplate.Resources>
+                        <BooleanToVisibilityConverter x:Key="Con"></BooleanToVisibilityConverter>
+                 
+                        <ControlTemplate x:Key="btnTemp" TargetType="Button">
+                            <Border VerticalAlignment="Center" HorizontalAlignment="Center" Name="border" Padding="2">
+                                <ContentPresenter    />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="BorderThickness" TargetName="border" Value="0,0,0,1" />
+                                    <Setter Property="BorderBrush" TargetName="border" Value="Blue" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="TextBlock.Foreground" TargetName="border"  Value="Gray" />                                  
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                        <Style x:Key="btnStyle" TargetType="Button">
+                            <Setter Property="Template" Value="{StaticResource btnTemp}">
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Foreground"  Value="Gray" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ControlTemplate.Resources>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="Auto"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                            <Button Style="{StaticResource btnStyle}" x:Name="BtnFirst" 
+                                    IsEnabled="{Binding CanGoFirst,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}">
+                                <Border   Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}" Padding="1">
+                                    <Viewbox HorizontalAlignment="Center">
+                                        <Path Width="6" Height="10" Data="M0,0L0,10 M0,5L6,2 6,8 0,5" StrokeThickness="1"  VerticalAlignment="Center" 
+                                      HorizontalAlignment="Center" 
+                                        Stroke="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}"
+                                       Fill="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}" />
+                                    </Viewbox>
+                                </Border>
+                             
+                               
+                            </Button>
+                            <Button Style="{StaticResource btnStyle}"  x:Name="BtnPrevious" 
+                                    IsEnabled="{Binding CanGoFirst,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}">
+                                <Border   Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}" Padding="1">
+                                    <Viewbox HorizontalAlignment="Center">
+                                        <Path Width="6" Height="10" Data="M0,5L6,2 6,8z"  StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                        Stroke="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}"
+                                       Fill="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}" />
+                                    </Viewbox>
+                                </Border>
+                            </Button>
+                            <TextBlock VerticalAlignment="Center" Text="第"></TextBlock>
+                  
+                           <TextBox x:Name="PART_CurrentPage" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" 
+                                    VerticalAlignment="Center" MinWidth="30" 
+                                    Text="{Binding CurrentPageIndex,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay,UpdateSourceTrigger=Explicit}"/>
+
+                            <TextBlock VerticalAlignment="Center" Text="页"></TextBlock>
+                            <Button Style="{StaticResource btnStyle}"  x:Name="BtnNext" 
+                                    IsEnabled="{Binding CanGoLast,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}">
+                                <Border   Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}" Padding="1">
+                                    <Viewbox HorizontalAlignment="Center">
+                                        <Path Width="6" Height="10" Data="M0,5L6,2 6,8z" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                      Stroke="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}"
+                                       Fill="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}" >
+                                    <Path.RenderTransform>
+                                        <RotateTransform Angle="180" CenterX="4" CenterY="5" />
+                                    </Path.RenderTransform>
+                                </Path>
+                                </Viewbox>
+                                </Border>
+                            </Button>
+                            <Button Style="{StaticResource btnStyle}"  x:Name="BtnLast" 
+                                    IsEnabled="{Binding CanGoLast,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}">
+                                <Border   Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}" Padding="1">
+                                    <Viewbox HorizontalAlignment="Center">
+                                <Path x:Name="MainPath" Width="6" Height="10" Data="M0,0L0,10 M0,5 L6,2 6,8 0,5"  StrokeThickness="1"  
+                                      VerticalAlignment="Center" HorizontalAlignment="Center"
+                                      Stroke="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}"
+                                      Fill="{Binding  Foreground,RelativeSource={RelativeSource AncestorType=Button,Mode=FindAncestor}}" >
+                                   
+                                    <Path.RenderTransform>
+                                        <RotateTransform Angle="180" CenterX="3" CenterY="5" />
+                                    </Path.RenderTransform>
+                                </Path>
+                                </Viewbox>
+                                </Border>
+                            </Button>
+                            <TextBlock VerticalAlignment="Center" Visibility="{TemplateBinding TotalPageVisible,Converter={StaticResource Con}}">
+                            <Run Text="共"/>
+                            <Run x:Name="rTotal" Text="{Binding TotalPageCount,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}"/>
+                            <Run Text="页"/>
+                            </TextBlock>
+                        </StackPanel>
+
+
+                        <ContentPresenter Grid.Column="1"   Content="{Binding AttachElement,RelativeSource={RelativeSource TemplatedParent}}"></ContentPresenter>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,14 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:cui="clr-namespace:SecondCore.Controls">
+    <ResourceDictionary.MergedDictionaries >
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Common.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <Style   TargetType="{x:Type TextBox}" BasedOn="{StaticResource ResourceKey=BaseControl}">
+        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+    </Style>
+
+    <Style  TargetType="{x:Type cui:WaterTextBox}" BasedOn="{StaticResource ResourceKey=BaseControl}">
+        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,54 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SecondCore.Controls">
+
+    <ControlTemplate x:Key="WaterTextBox" TargetType="{x:Type local:WaterTextBox}">
+        <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                <TextBlock Name="PART_WaterTextShow" Margin="2,0,0,0"   Visibility="Collapsed" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"   IsHitTestVisible="False" Foreground="Gray" Text="{TemplateBinding WaterText}" ></TextBlock>
+
+                <Border x:Name="BD_Description" Grid.Column="1" Width="{TemplateBinding DescriptionWidth}" Background="{Binding DescriptionBackground,RelativeSource={RelativeSource Mode=TemplatedParent}}" BorderBrush="{TemplateBinding BorderBrush}" Padding="2,0"  BorderThickness="0,0,0,0">
+                    <ContentControl Name="PART_Description" Content="{TemplateBinding Description}"  Foreground="{TemplateBinding DescriptionForeground}"
+                                 VerticalAlignment="{TemplateBinding DescriptionVerticalAlignment}"></ContentControl>
+                </Border>
+
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="ShowDivision" Value="True">
+                <Setter Property="BorderThickness" TargetName="BD_Description" Value="1,0,0,0"></Setter>
+            </Trigger>
+            <Trigger Property="Description" Value="x:Null">
+                <Setter Property="Visibility" TargetName="PART_Description" Value="Collapsed"/>
+            </Trigger>
+            <Trigger Property="Text" Value="">
+                <Setter Property="Visibility" TargetName="PART_WaterTextShow" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="Text" Value="x:Null">
+                <Setter Property="Visibility" TargetName="PART_WaterTextShow" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style TargetType="{x:Type local:WaterTextBox}">
+        <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+        <Setter Property="BorderThickness" Value="1"></Setter>
+        <Setter Property="BorderBrush" Value="Gray"></Setter>
+        <Setter Property="Template" Value="{StaticResource WaterTextBox}"></Setter>
+    </Style>
+</ResourceDictionary>

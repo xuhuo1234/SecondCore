@@ -1,0 +1,346 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{355C9AB1-A798-43E3-A94F-AB57403E4A73}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SecondCore</RootNamespace>
+    <AssemblyName>SecondCore</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base\BindingObject.cs" />
+    <Compile Include="Base\Command.cs" />
+    <Compile Include="Base\NotifyErrorContainer.cs" />
+    <Compile Include="Base\ViewModelBase.cs" />
+    <Compile Include="Base\VirtualRemoteCaller.cs" />
+    <Compile Include="Components\CollectionComands\CollectionMover.cs" />
+    <Compile Include="Components\CollectionComands\MoveCommands.cs" />
+    <Compile Include="Components\CommandHandler\Commands.cs" />
+    <Compile Include="Components\DebounceHanlder.cs" />
+    <Compile Include="Components\FieldManager\ConditionShowItem.cs" />
+    <Compile Include="Components\FieldManager\FieldElement.cs" />
+    <Compile Include="Components\FieldManager\FieldElementDefinition.cs" />
+    <Compile Include="Components\FieldManager\FieldElementDefinitionChanged.cs" />
+    <Compile Include="Components\FieldManager\FieldFilterElement.cs" />
+    <Compile Include="Components\FieldManager\FieldGroupUtils.cs" />
+    <Compile Include="Components\FieldManager\FieldOrderElement.cs" />
+    <Compile Include="Components\FieldManager\FieldValueGetterAttribute.cs" />
+    <Compile Include="Components\FieldManager\IFieldValueGenerator.cs" />
+    <Compile Include="Components\FieldManager\IInfoChangeFilter.cs" />
+    <Compile Include="Components\FieldManager\PredicateType.cs" />
+    <Compile Include="Components\FieldManager\PredicateTypeManager.cs" />
+    <Compile Include="Components\FieldManager\View\FieldBaseControl.cs" />
+    <Compile Include="Components\FieldManager\View\FieldConditionControl.xaml.cs">
+      <DependentUpon>FieldConditionControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Components\FieldManager\View\FiledOrderControl.xaml.cs">
+      <DependentUpon>FiledOrderControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Components\FieldManager\View\IFieldValueChanged.cs" />
+    <Compile Include="Components\Filter\IItemFilter.cs" />
+    <Compile Include="Components\Filter\InteractiveItemFilter.cs" />
+    <Compile Include="Components\Filter\ItemFilterSet.cs" />
+    <Compile Include="Components\Filter\ItemFilterUtils.cs" />
+    <Compile Include="Components\LinkControl\ControlItem.cs" />
+    <Compile Include="Components\SingletonWindow.cs" />
+    <Compile Include="Components\UpdateSource\BatchUpdateSource.cs" />
+    <Compile Include="Components\UpdateSource\BatchUpdateSourceOptions.cs" />
+    <Compile Include="Controls\Adorner\BaseAdorner.cs" />
+    <Compile Include="Controls\Adorner\DeleteLineAdorner.cs" />
+    <Compile Include="Controls\Adorner\MaskAdorner.cs" />
+    <Compile Include="Controls\Adorner\MaskOptions.cs" />
+    <Compile Include="Controls\Adorner\NotifyAdorner.cs" />
+    <Compile Include="Controls\AdvanceOptions.cs" />
+    <Compile Include="Controls\BindingProxy.cs" />
+    <Compile Include="Controls\BorderOptions.cs" />
+    <Compile Include="Controls\Button\ButtonOptions.cs" />
+    <Compile Include="Controls\Button\ExpandButton.cs" />
+    <Compile Include="Controls\CheckBoxOptions.cs" />
+    <Compile Include="Controls\Combobox\SearchComboBox.cs" />
+    <Compile Include="Controls\Combobox\SelfRsolveMultiCombobox.cs" />
+    <Compile Include="Controls\CommandOptions.cs" />
+    <Compile Include="Controls\Component\WaitingCircle.xaml.cs">
+      <DependentUpon>WaitingCircle.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\DataGrid\DataGridContentColumn.cs" />
+    <Compile Include="Controls\DataGrid\CellShowControl.cs" />
+    <Compile Include="Controls\DataGrid\DataGridColumnGenerator.cs" />
+    <Compile Include="Controls\DataGrid\DataGridDragDropManager.cs" />
+    <Compile Include="Controls\DataGrid\DataGridOptions.cs" />
+    <Compile Include="Controls\DataGrid\DataGridProperty.cs" />
+    <Compile Include="Controls\ListBoxOptions.cs" />
+    <Compile Include="Controls\DataGrid\RowDetailControl.cs" />
+    <Compile Include="Controls\DataTemplate\DataTemplateOptions.cs" />
+    <Compile Include="Controls\DataTemplate\DataTemplateProvider.cs" />
+    <Compile Include="Controls\DataTemplate\DataTemplateUtils.cs" />
+    <Compile Include="Controls\DataTemplate\IDataTemplateProvider.cs" />
+    <Compile Include="Controls\DataTemplate\LocalTemplateProviderSelector.cs" />
+    <Compile Include="Controls\DragDrop\DragDropManager.cs" />
+    <Compile Include="Controls\DragDrop\DragDropManagerUtils.cs" />
+    <Compile Include="Controls\DragDrop\IndicatorAdorner.cs" />
+    <Compile Include="Controls\EditorOptions.cs" />
+    <Compile Include="Controls\ElementReferenceOptions.cs" />
+    <Compile Include="Controls\ExpandButton.cs" />
+    <Compile Include="Controls\GridView\GridViewOptions.cs" />
+    <Compile Include="Controls\Grid\GridOptions.cs" />
+    <Compile Include="Controls\Input\ITextInputControl.cs" />
+    <Compile Include="Controls\Input\TextInputControl.cs" />
+    <Compile Include="Controls\Input\WaterTextBox.cs" />
+    <Compile Include="Controls\LabelTipOptions.cs" />
+    <Compile Include="Controls\Pager\NavigationPager.cs" />
+    <Compile Include="Controls\PopupOptions.cs" />
+    <Compile Include="Controls\TextBlockOptions.cs" />
+    <Compile Include="Controls\ToolTip\DetailTipControl.cs" />
+    <Compile Include="Controls\ToolTip\ToolTipOptions.cs" />
+    <Compile Include="Controls\TreeGrid\TreeGrid.cs" />
+    <Compile Include="Controls\TreeGrid\TreeGridCollection.cs" />
+    <Compile Include="Controls\TreeGrid\TreeGridFoldingControl.cs" />
+    <Compile Include="Controls\TreeGrid\TreeGridFlatCollection.cs" />
+    <Compile Include="Controls\TreeGrid\TreeGridItem.cs" />
+    <Compile Include="Controls\TreeList\LevelToIndentConverter.cs" />
+    <Compile Include="Controls\TreeList\TreeList.cs" />
+    <Compile Include="Controls\TreeView\TreeViewItemOptions.cs" />
+    <Compile Include="Controls\TreeView\TreeViewOptions.cs" />
+    <Compile Include="Controls\UIDispatcher\Annotations.cs" />
+    <Compile Include="Controls\UIDispatcher\AsyncBox.cs" />
+    <Compile Include="Controls\UIDispatcher\AwaiterInterfaces.cs" />
+    <Compile Include="Controls\UIDispatcher\DispatcherAsyncOperation.cs" />
+    <Compile Include="Controls\UIDispatcher\DispatcherContainer.cs" />
+    <Compile Include="Controls\UIDispatcher\InteractiveHostVisual.cs" />
+    <Compile Include="Controls\UIDispatcher\UIDispatcher.cs" />
+    <Compile Include="Controls\UIDispatcher\VisualTargetPresentationSource.cs" />
+    <Compile Include="Controls\VisualContainer\VisualContainer.cs" />
+    <Compile Include="Controls\VisualContainer\VisualTargetPresentationSource.cs" />
+    <Compile Include="Controls\VisualContainer\VisualTargetPresentationSourceOptions.cs" />
+    <Compile Include="Controls\WindowOptions.cs" />
+    <Compile Include="Controls\WindowResizeThumb.cs" />
+    <Compile Include="Converters\BoolToStringConverter.cs" />
+    <Compile Include="Converters\CommonValueConverters.cs" />
+    <Compile Include="Converters\ConverterFactory.cs" />
+    <Compile Include="Converters\DataGridColumnsWidthConverter.cs" />
+    <Compile Include="Converters\DictionaryInfoConverter.cs" />
+    <Compile Include="Converters\DoubleAddittionConverter.cs" />
+    <Compile Include="Converters\ItemsControlIndexConverter.cs" />
+    <Compile Include="Converters\ItemsToStringConverter.cs" />
+    <Compile Include="Converters\LengthCorrectionConverter.cs" />
+    <Compile Include="Converters\ListCloneConverter.cs" />
+    <Compile Include="Converters\ListContainsToVisibilityConverter.cs" />
+    <Compile Include="Converters\NullEmptyStringConverter.cs" />
+    <Compile Include="Converters\NullEmptyToVisibilityConverter.cs" />
+    <Compile Include="Converters\RowIndexConverter.cs" />
+    <Compile Include="Converters\TrimmedTextBlockVisibilityConverter.cs" />
+    <Compile Include="Converters\ZeroItemToVisibilityConverter.cs" />
+    <Compile Include="Data\ACAutomation.cs" />
+    <Compile Include="Data\BidirectionalDictionary.cs" />
+    <Compile Include="Data\BResult.cs" />
+    <Compile Include="Data\CacheItems.cs" />
+    <Compile Include="Data\CacheProperty.cs" />
+    <Compile Include="Data\ChangeDataCapturer.cs" />
+    <Compile Include="Data\DbLinkNode.cs" />
+    <Compile Include="Data\DictionaryUtils.cs" />
+    <Compile Include="Data\DisjointSetUnion.cs" />
+    <Compile Include="Data\DisplayItem.cs" />
+    <Compile Include="Data\DoubleRange.cs" />
+    <Compile Include="Data\ExtendProperties.cs" />
+    <Compile Include="Data\ExtendProperty.cs" />
+    <Compile Include="Data\FlagCondition.cs" />
+    <Compile Include="Data\FlagDecorator.cs" />
+    <Compile Include="Data\ForwardReference.cs" />
+    <Compile Include="Data\IDataStorage.cs" />
+    <Compile Include="Data\IdSet.cs" />
+    <Compile Include="Data\IntKeyCollection.cs" />
+    <Compile Include="Data\KeyMapSet.cs" />
+    <Compile Include="Data\MatchTree.cs" />
+    <Compile Include="Data\MomentVariable.cs" />
+    <Compile Include="Data\Nodes\TNode.cs" />
+    <Compile Include="Data\Nodes\TShowNode.cs" />
+    <Compile Include="Data\ObjectContainer.cs" />
+    <Compile Include="Data\OntToManyMap.cs" />
+    <Compile Include="Data\OrderedHashDictionary.cs" />
+    <Compile Include="Data\OwnerObservableCollection.cs" />
+    <Compile Include="Data\PropertyInitializer.cs" />
+    <Compile Include="Data\PropertyValueProvider.cs" />
+    <Compile Include="Data\Property\Property.cs" />
+    <Compile Include="Data\Property\PropertyDefinition.cs" />
+    <Compile Include="Data\Property\PropertySet.cs" />
+    <Compile Include="Data\Property\PropertyValueChangeHandler.cs" />
+    <Compile Include="Data\Property\SimpleProperty.cs" />
+    <Compile Include="Data\Property\SimplePropertyControl.cs" />
+    <Compile Include="Data\Relation.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\DoubleUtils.cs" />
+    <Compile Include="Utils\EnumUtils.cs" />
+    <Compile Include="Utils\FontIcon.cs" />
+    <Compile Include="Utils\FontUtils.cs" />
+    <Compile Include="Utils\ObjectCloneUtils.cs" />
+    <Compile Include="Utils\RegexUtils.cs" />
+    <Compile Include="Utils\ResourceUtils.cs" />
+    <Compile Include="Utils\TaskUtils.cs" />
+    <Compile Include="Utils\TypeUtils.cs" />
+    <Compile Include="Utils\Wpf\VisualUtils.cs" />
+    <Compile Include="Utils\Wpf\WpfUIUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Themes\Default\Image\Alert.png" />
+    <Resource Include="Themes\Default\Image\Tip.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Components\FieldManager\View\FieldConditionControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Components\FieldManager\View\FiledOrderControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\Component\WaitingCircle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\DetailTipControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\ErrorTemplate.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\ExpandButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Border.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Button.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\CheckBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\ComboBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Common.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\DataGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Grid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Label.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\ListBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\StackPanel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\TabControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\TextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Theme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\ToolTip.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\TreeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Default\Window.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\NavigationPager.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\PropertyMultiComboboxStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\SearchComboBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\TreeGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\TreeList.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls\WaterTextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\fontawesome-webfont.ttf" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,21 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   >
+    <ResourceDictionary.MergedDictionaries >
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Common.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Border.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Button.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/ComboBox.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/TextBox.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/DataGrid.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Grid.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Label.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/StackPanel.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Window.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/TabControl.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/CheckBox.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/TreeView.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/ToolTip.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/ListBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

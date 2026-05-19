@@ -1,0 +1,112 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:cui="clr-namespace:SecondCore.Controls">
+    <ResourceDictionary.MergedDictionaries >
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Common.xaml"/>
+        <ResourceDictionary Source="/SecondCore;component/Themes/Default/Border.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTemplate x:Key="ToolTipErrorTemplate" TargetType="ToolTip">
+        <Border   BorderThickness="2"  CornerRadius="5" Padding="5" Style="{StaticResource BorderBlock}">
+            <StackPanel Height="Auto" Width="400">
+                <TextBlock TextWrapping="NoWrap" MaxWidth="400" Text="错误原因" Style="{StaticResource H1}"  LineHeight="26" HorizontalAlignment="Left"></TextBlock>
+                <TextBlock TextWrapping="Wrap" Foreground="Red" MaxWidth="400"  Text="{TemplateBinding Content}" LineHeight="26"  HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+    </ControlTemplate>
+    <Style x:Key="ToolTipError" TargetType="ToolTip">
+        <!--<Setter Property="Content" Value="{Binding Path=Tag,RelativeSource={RelativeSource AncestorType=DataGridRow,Mode=FindAncestor}}">
+        </Setter>-->
+        <Setter Property="ToolTipService.InitialShowDelay" Value="100"/>
+        <!--<Setter Property="ToolTipService.ShowDuration" Value="{x:Static system:Int32.MaxValue}"/>-->
+        <Setter Property="ToolTipService.ShowDuration" Value="999999"></Setter>
+        <Setter Property="ToolTipService.HasDropShadow" Value="True"/>
+        <Setter Property="ToolTipService.Placement" Value="Mouse"/>
+        <Setter Property="ToolTipService.HorizontalOffset" Value="20"/>
+        <Setter Property="Template"  Value="{StaticResource ToolTipErrorTemplate}"></Setter>
+        <Style.Triggers>
+            <Trigger Property="Content" Value="{x:Static system:String.Empty}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="Content" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <ControlTemplate x:Key="ToolTipInfoTemplate" TargetType="ToolTip">
+        <Border   BorderThickness="2"  CornerRadius="5" Padding="5" Style="{StaticResource BorderBlock}">
+            <StackPanel Height="Auto" Width="400">
+                <TextBlock TextWrapping="NoWrap" MaxWidth="400" Text="提示信息" Style="{StaticResource H1}"  LineHeight="26" HorizontalAlignment="Left"></TextBlock>
+                <TextBlock TextWrapping="Wrap" Foreground="Black" MaxWidth="400"  Text="{TemplateBinding Content}" LineHeight="26"  HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+    </ControlTemplate>
+    <Style x:Key="ToolTipInfo" TargetType="ToolTip">
+        <!--<Setter Property="Content" Value="{Binding Path=Tag,RelativeSource={RelativeSource AncestorType=DataGridRow,Mode=FindAncestor}}">
+        </Setter>-->
+        <Setter Property="ToolTipService.InitialShowDelay" Value="100"/>
+        <!--<Setter Property="ToolTipService.ShowDuration" Value="{x:Static system:Int32.MaxValue}"/>-->
+        <Setter Property="ToolTipService.ShowDuration" Value="999999"></Setter>
+        <Setter Property="ToolTipService.HasDropShadow" Value="True"/>
+        <Setter Property="ToolTipService.Placement" Value="Mouse"/>
+        <Setter Property="ToolTipService.HorizontalOffset" Value="20"/>
+        <Setter Property="Template"  Value="{StaticResource ToolTipInfoTemplate}"></Setter>
+        <Style.Triggers>
+            <Trigger Property="Content" Value="{x:Static system:String.Empty}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="Content" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="RowToolTip" TargetType="DataGridRow">
+        <!--Content="{Binding Path=(cui:ToolTipOptions.TipData),RelativeSource={RelativeSource AncestorType=DataGridRow,Mode=FindAncestor,AncestorLevel=1}}"-->
+        <!--<Setter Property="ToolTip">
+            <Setter.Value>
+                <ToolTip Style="{StaticResource ToolTipError}" ></ToolTip>
+            </Setter.Value>
+        </Setter>-->
+        
+    </Style>
+    <ControlTemplate x:Key="ToolTipAdvanceTemplate" TargetType="ToolTip">
+        <Border   BorderThickness="2"  CornerRadius="5" Padding="5" Style="{StaticResource BorderBlock}">
+            <StackPanel Height="Auto" Width="400">
+                <TextBlock Name="TxtTipHead" TextWrapping="NoWrap" MaxWidth="400" Text="提示信息" Style="{StaticResource H1}"  LineHeight="26" HorizontalAlignment="Left"></TextBlock>
+                <TextBlock Name="TxtTipContent" TextWrapping="Wrap" Foreground="Black" MaxWidth="400"  Text="{TemplateBinding cui:ToolTipOptions.InfoContent}" LineHeight="26"  HorizontalAlignment="Left"/>
+                <TextBlock Name="TxtSeparator"></TextBlock>
+                <TextBlock Name="TxtErrorHead" TextWrapping="NoWrap" MaxWidth="400" Text="错误信息" Style="{StaticResource H1}"  LineHeight="26" HorizontalAlignment="Left"></TextBlock>
+                <TextBlock Name="TxtErrorContent" TextWrapping="Wrap" Foreground="Red" MaxWidth="400"  Text="{TemplateBinding cui:ToolTipOptions.ErrorContent}" LineHeight="26"  HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="cui:ToolTipOptions.HasInfoTip" Value="False">
+                <Setter TargetName="TxtTipHead" Property="Visibility" Value="Collapsed"></Setter>
+                <Setter TargetName="TxtTipContent" Property="Visibility" Value="Collapsed"></Setter>
+                <Setter TargetName="TxtSeparator" Property="Visibility" Value="Collapsed"></Setter>
+            </Trigger>
+            <Trigger Property="cui:ToolTipOptions.HasErrorTip" Value="False">
+                <Setter TargetName="TxtErrorHead" Property="Visibility" Value="Collapsed"></Setter>
+                <Setter TargetName="TxtErrorContent" Property="Visibility" Value="Collapsed"></Setter>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="ToolTipAdvance" TargetType="ToolTip">
+        <Setter Property="ToolTipService.InitialShowDelay" Value="100"/>
+        <Setter Property="ToolTipService.ShowDuration" Value="999999"></Setter>
+        <Setter Property="ToolTipService.HasDropShadow" Value="True"/>
+        <Setter Property="ToolTipService.Placement" Value="Mouse"/>
+        <Setter Property="ToolTipService.HorizontalOffset" Value="20"/>
+        <Setter Property="Template"  Value="{StaticResource ToolTipAdvanceTemplate}"></Setter>
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="cui:ToolTipOptions.HasInfoTip" Value="False"></Condition>
+                    <Condition Property="cui:ToolTipOptions.HasErrorTip" Value="False"></Condition>
+                </MultiTrigger.Conditions>
+                <Setter Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
